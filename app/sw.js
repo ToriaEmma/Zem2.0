@@ -1,6 +1,6 @@
 // ZEM 2.0 — service worker : l'application s'ouvre même sans réseau (les infos déjà vues
 // restent là), et se met à jour d'elle-même au prochain passage en ligne.
-const VERSION = 'zem-app-v35';
+const VERSION = 'zem-app-v36';
 const CARTE = 'zem-carte-v1';   // la carte téléchargée : gardée d'une version à l'autre
 const COQUILLE = ['./', './index.html', './css/app.css', './js/donnees.js', './js/etat.js', './js/illus.js', './js/ui.js', './js/ecrans.js', './js/localisation.js', './js/appel.js', './js/admin.js', './js/app.js',
   './manifest.webmanifest', './icones/zem-192.png', './icones/zem-512.png', './icones/logo-zem.png', '../logo.png', '../zem_bus.png',

@@ -18,7 +18,8 @@
   const jour = (j) => { if (j === 0) return 'Aujourd’hui'; if (j === 1) return 'Demain'; const d = new Date(); d.setDate(d.getDate() + j); const x = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }); return x.charAt(0).toUpperCase() + x.slice(1); };
   const heure = (h) => h.replace(':', ' h ');
   const libres = (t) => Math.max(0, t.places - t.placesPrises);
-  const tous = trajets.filter((t) => t.statut === 'publie' && t.jours >= 0 && libres(t) > 0).sort((a, b) => a.jours - b.jours || a.heure.localeCompare(b.heure));
+  const CACHES = ['t-103', 't-107']; // retirés de l'accueil le 27/11, toujours dans l'app
+  const tous = trajets.filter((t) => !CACHES.includes(t.id) && t.statut === 'publie' && t.jours >= 0 && libres(t) > 0).sort((a, b) => a.jours - b.jours || a.heure.localeCompare(b.heure));
   const icoPers = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 19c.9-3.2 3-4.8 5.5-4.8s4.6 1.6 5.5 4.8M16 5.2a3.2 3.2 0 0 1 0 6M18 14.6c1.3.7 2.1 2.2 2.5 4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   const etoile = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
   const avatar = (m) => (PORTRAITS[m.id] ? `<span class="avatar"><img src="app/illustrations/avatar-${PORTRAITS[m.id]}.webp" alt=""></span>`

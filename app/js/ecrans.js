@@ -268,9 +268,11 @@ window.ECRANS = (() => {
   // =====================================================================
   // ACCUEIL
   // =====================================================================
+  const CACHES_ACCUEIL = ['t-103', 't-107'];
   const accueil = () => {
     const m = ZEM.moi(), h = new Date().getHours();
-    const prochains = ZEM.rechercher().slice(0, 4);
+    // Ces deux trajets de démonstration restent dans l'app mais ne sont plus mis en avant à l'accueil (demande du 27/11).
+    const prochains = ZEM.rechercher().filter((t) => !CACHES_ACCUEIL.includes(t.id)).slice(0, 4);
     const ref = position || D.VILLES.Cotonou;
     const gares = [...ZEM.E.gares].sort((a, b) => ZEM.haversine(ref, [a.lat, a.lng]) - ZEM.haversine(ref, [b.lat, b.lng])).slice(0, 3);
     const mesProchains = ZEM.E.demandes.filter((d) => d.passager === m.id && d.statut === 'acceptee').map((d) => ZEM.trajet(d.trajet)).filter((t) => t && ['publie', 'complet', 'confirme'].includes(t.statut));
