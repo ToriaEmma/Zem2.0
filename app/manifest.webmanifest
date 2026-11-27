@@ -1,0 +1,17 @@
+{
+  "name": "ZEM 2.0 — trajets partagés",
+  "short_name": "ZEM 2.0",
+  "description": "Gares, itinéraires et trajets partagés entre passagers au Bénin.",
+  "lang": "fr",
+  "start_url": "./#/accueil",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d2f61",
+  "theme_color": "#0d2f61",
+  "icons": [
+    { "src": "icones/zem-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icones/zem-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icones/zem-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -4,7 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Zem 2.0 — Votre transport sécurisé, simple et partagé</title>
-  <meta name="description" content="Réinventez vos trajets quotidiens avec un service de covoiturage adapté aux réalités du terrain. Accédez à l'application Glide.">
+  <link rel="icon" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="ZEM 2.0">
+  <meta name="description" content="Réinventez vos trajets quotidiens avec un service de covoiturage adapté aux réalités du terrain. Ouvrez l'application Zem 2.0 directement depuis votre téléphone.">
 
   <!-- Fonts: Outfit (UI), Syne (Logo), Bebas Neue (Display text) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,6 +16,7 @@
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="site/trajets.css?v=8">
 
   <!-- GSAP & ScrollTrigger -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -29,12 +33,12 @@
       <header class="navbar">
         <img src="logo.png" class="nav-logo-img" alt="Zem 2.0 Logo">
         <nav class="nav-links">
+          <a href="#trajets" class="nav-link">Trajets disponibles</a>
           <a href="#why-zem" class="nav-link">Pourquoi Zem</a>
           <a href="#problem" class="nav-link">Le Problème</a>
           <a href="faq.html" class="nav-link">FAQ</a>
-          <a href="#values" class="nav-link">Nos Valeurs</a>
         </nav>
-        <a href="https://zemapp.glide.page/" target="_blank" class="nav-btn">ACCÉDER À L'APP</a>
+        <a href="app/" class="nav-btn">ACCÉDER À L'APP</a>
       </header>
 
       <!-- Massive Background Typography -->
@@ -51,7 +55,11 @@
       <!-- Centered 3D Mascot Character -->
       <div class="mascot-container" id="mascot-wrap">
         <div class="mascot-vibe-wrap">
-          <img src="zem_bus.png" class="mascot-img" alt="ZEM 3D Bus Mascot">
+          <div class="vehicules mascot-img">
+            <img src="site/vehicules/voiture.webp" class="vehicule" alt="Voiture Zem 2.0">
+            <img src="site/vehicules/moto.webp" class="vehicule" alt="Moto Zem 2.0">
+            <img src="site/vehicules/taxi.webp?v=2" class="vehicule" alt="Minibus taxi Zem 2.0">
+          </div>
         </div>
       </div>
 
@@ -76,6 +84,34 @@
 
     </div>
   </div>
+
+  <!-- Trajets disponibles + recherche (corrections du 17/11/2026) : même style que l'app -->
+  <section class="departs" id="trajets">
+    <form class="cherche" data-recherche autocomplete="off">
+      <label class="cherche__point"><span class="puce-de"></span><span><small>Départ</small><input name="de" list="liste-villes" placeholder="Toutes les villes"></span></label>
+      <label class="cherche__point"><span class="puce-a"></span><span><small>Destination</small><input name="a" list="liste-villes" placeholder="Toutes les villes"></span></label>
+      <label class="cherche__point cherche__point--court"><span><small>Quand</small><select name="jour" data-jours></select></span></label>
+      <label class="cherche__point cherche__point--court"><span><small>Passagers</small><select name="passagers"><option value="1">1 passager</option><option value="2">2 passagers</option><option value="3">3 passagers</option><option value="4">4 passagers</option></select></span></label>
+      <button class="cherche__go" type="submit">Rechercher</button>
+      <datalist id="liste-villes"></datalist>
+    </form>
+
+    <div class="departs__corps">
+      <div class="departs__tete">
+        <h2 class="departs__titre">Les prochains<br><em>départs.</em></h2>
+        <p class="departs__info" data-trajets-info></p>
+      </div>
+      <div class="departs__filtres" data-filtres>
+        <button type="button" data-filtre="" aria-pressed="true">Tous</button>
+        <button type="button" data-filtre="j0" aria-pressed="false">Aujourd’hui</button>
+        <button type="button" data-filtre="j1" aria-pressed="false">Demain</button>
+        <button type="button" data-filtre="vehicule" aria-pressed="false">Voiture</button>
+        <button type="button" data-filtre="taxi" aria-pressed="false">Taxi partagé</button>
+      </div>
+      <div class="departs__grille" data-trajets></div>
+      <p class="departs__note">Tous les membres ont une identité vérifiée. Le prix est calculé au kilomètre par Zem 2.0, et l’argent n’est versé au conducteur qu’après la course.</p>
+    </div>
+  </section>
 
   <!-- Section 2: Features -->
   <section class="features-section" id="problem">
@@ -289,7 +325,7 @@
             <div class="slide-header">
               <h3 class="slide-title">SIMPLICITÉ &<br>WHATSAPP</h3>
               <p class="slide-text">
-                Pas besoin d'un smartphone de dernière génération ou d'une connexion internet rapide. L'application Glide de Zem 2.0 est légère et intuitive. <span class="highlight-yellow">De plus, nous intégrons WhatsApp pour une communication directe, rapide et locale entre passagers et chauffeurs.</span> Réserver et coordonner ses trajets quotidiens n'a jamais été aussi accessible.
+                Pas besoin d'un smartphone de dernière génération ou d'une connexion internet rapide. L'application Zem 2.0 est légère et intuitive. <span class="highlight-yellow">De plus, nous intégrons WhatsApp pour une communication directe, rapide et locale entre passagers et chauffeurs.</span> Réserver et coordonner ses trajets quotidiens n'a jamais été aussi accessible.
               </p>
             </div>
             
@@ -400,50 +436,8 @@
   <!-- Section: Témoignages Pilotes -->
 
   <!-- Footer Section -->
-  <footer class="footer" id="values">
+  <footer class="footer" id="contact">
     
-    <!-- Top Footer Card Panel -->
-    <div class="footer-card-container">
-      <div class="footer-card">
-        
-        <!-- Left Side Content -->
-        <div class="footer-card-left">
-          <span class="footer-card-tagline">
-            Simplifier le Transport
-          </span>
-          <h2 class="footer-card-title">
-            VOTRE TRANSPORT<br>
-            SIMPLE & PARTAGÉ
-          </h2>
-          <span class="footer-card-bottom-label">
-            Zem 2.0 — Covoiturage Sécurisé
-          </span>
-        </div>
-
-        <!-- Right Side Content -->
-        <div class="footer-card-right">
-          <span class="footer-card-top-tag">
-            ACCÉDEZ À L'APP GLIDE DÈS AUJOURD'HUI
-          </span>
-        </div>
-
-        <!-- Mascot Character in Footer -->
-        <div class="footer-card-mascot-wrap">
-          <img src="zem_bus.png" class="footer-card-mascot" alt="ZEM 3D Bus Mascot">
-        </div>
-
-      </div>
-
-      <!-- Button placed OUTSIDE the masked card so it is not clipped -->
-      <a href="https://zemapp.glide.page/" target="_blank" class="footer-card-btn">
-        ACCÉDER À L'APP
-        <span class="footer-card-btn-arrow">
-          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-      </a>
-
-    </div>
-
     <!-- Main Footer Grid -->
     <div class="footer-main">
       
@@ -465,8 +459,7 @@
         <!-- Column 2: App -->
         <div class="footer-links-column">
           <h4 class="footer-column-title">Application</h4>
-          <a href="https://zemapp.glide.page/" target="_blank" class="footer-column-link">Accéder à l'app</a>
-          <a href="https://wa.me/243890000000?text=Bonjour,%20je%20souhaite%20rejoindre%20Zem2.0%20en%20tant%20que%20chauffeur" target="_blank" class="footer-column-link">Devenir Chauffeur</a>
+          <a href="app/" class="footer-column-link">Accéder à l'app</a>
         </div>
 
       </div>
@@ -490,5 +483,7 @@
 
   <!-- Javascript Core Logic -->
   <script src="app.js?v=2"></script>
+  <script src="app/js/donnees.js"></script>
+  <script src="site/trajets.js?v=5"></script>
 </body>
 </html>

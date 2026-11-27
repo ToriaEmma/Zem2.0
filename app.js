@@ -439,19 +439,6 @@ gsap.from(".numbers-description", {
   ease: "power2.out"
 });
 
-// ScrollTrigger entrance animation for the Footer
-gsap.from(".footer-card", {
-  scrollTrigger: {
-    trigger: ".footer",
-    start: "top 80%",
-    toggleActions: "play none none none"
-  },
-  y: 50,
-  opacity: 0,
-  duration: 1,
-  ease: "power3.out"
-});
-
 gsap.from(".footer-brand-logo", {
   scrollTrigger: {
     trigger: ".footer-main",

@@ -1,0 +1,87 @@
+/* ZEM 2.0 — corrections du 17/11/2026 : véhicules en rotation, trajets disponibles et recherche */
+
+/* ---------- haut de page : voiture, moto, taxi ---------- */
+.vehicules { position: relative; width: 100%; aspect-ratio: 1; }
+.vehicules::before { content: ""; position: absolute; inset: 8% 4% 2%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255,255,255,.55), rgba(255,255,255,.12) 60%, transparent); filter: blur(10px); }
+.vehicule { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 24px 40px rgba(0,0,0,.35)); }
+/* ---------- section des trajets : mêmes cartes et même recherche que l'application ---------- */
+.departs { --encre: #0d2f61; --orange: #f08a4d; --papier: #f4f6fa; --trait: #e3e8f0;
+  position: relative; z-index: 5; padding: 0 4vw 6rem; margin-top: -2.6rem; background: linear-gradient(transparent 2.6rem, var(--papier) 2.6rem); font-family: 'Outfit', sans-serif; color: var(--encre); }
+
+.puce-de, .puce-a { flex: none; width: 13px; height: 13px; border-radius: 50%; }
+.puce-de { border: 3px solid var(--encre); background: #fff; }
+.puce-a { background: var(--orange); box-shadow: 0 0 0 3px #fff; }
+
+/* recherche : la carte « Départ / Destination » de l'app, en ligne */
+.cherche { display: flex; align-items: stretch; gap: 4px; max-width: 1180px; margin: 0 auto; padding: 8px; border-radius: 28px; background: #fff; box-shadow: 0 20px 44px -26px rgba(7,23,46,.55); }
+.cherche__point { position: relative; flex: 1.3; display: flex; align-items: center; gap: 14px; min-width: 0; padding: 12px 16px; border-radius: 16px; cursor: text; }
+.cherche__point--court { flex: 1; cursor: pointer; }
+.cherche__point:hover { background: rgba(13,47,97,.03); }
+.cherche__point + .cherche__point::before { content: ""; position: absolute; left: -2px; top: 20%; bottom: 20%; width: 1px; background: var(--trait); }
+.cherche__point > span:last-child { display: grid; min-width: 0; flex: 1; }
+.cherche__point small { font-size: 12px; color: #8592a8; }
+.cherche input, .cherche select { width: 100%; min-width: 0; padding: 0; border: 0; outline: none; background: none; font: 600 17px/1.25 'Outfit', sans-serif; letter-spacing: -.01em; color: var(--encre); }
+.cherche input::placeholder { color: #8592a8; font-weight: 500; font-size: 16px; }
+.cherche select { cursor: pointer; appearance: none; -webkit-appearance: none; padding-right: 18px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%238592a8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right center / 14px no-repeat; }
+.cherche__go { flex: none; padding: 0 30px; border: 0; border-radius: 22px; background: var(--encre); color: #fff; font: 700 16px 'Outfit', sans-serif; cursor: pointer; }
+.cherche__go:hover { background: #0a2550; }
+
+.departs__corps { max-width: 1180px; margin: 4rem auto 0; scroll-margin-top: 24px; }
+.departs__tete { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+.departs__titre { margin: 0; font: 800 clamp(36px, 4.4vw, 54px)/1.02 'Outfit', sans-serif; letter-spacing: -.035em; color: var(--encre); }
+.departs__titre em { font-style: normal; color: var(--orange); }
+.departs__info { margin: 0; font-size: 15px; color: #4a5b78; }
+.departs__info a { color: var(--encre); font-weight: 600; }
+
+/* filtres : les pilules de l'app */
+.departs__filtres { display: flex; gap: 8px; margin: 22px 0 20px; overflow-x: auto; scrollbar-width: none; }
+.departs__filtres button { flex: none; height: 42px; padding: 0 18px; border: 0; border-radius: 999px; background: #fff; font: 500 14.5px 'Outfit', sans-serif; color: var(--encre); cursor: pointer; }
+.departs__filtres button[aria-pressed="true"] { background: var(--encre); color: #fff; }
+
+/* cartes trajet : copie de .trajet de l'application */
+.departs__grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.trajet { display: grid; gap: 14px; align-content: start; padding: 20px; border-radius: 28px; background: #fff; color: var(--encre); text-decoration: none; }
+.trajet:hover { box-shadow: 0 0 0 2px var(--encre); }
+.trajet__haut { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.trajet__quand { font-weight: 600; font-size: 14px; }
+.etiquette { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 12px; border-radius: 999px; background: var(--encre); color: #fff; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.etiquette svg { width: 14px; height: 14px; }
+.trajet__villes { font: 800 22px/1.12 'Outfit', sans-serif; letter-spacing: -.025em; }
+.trajet__villes span { color: #0d2f6166; }
+.parcours { display: grid; grid-template-columns: 14px 1fr; column-gap: 12px; align-items: center; }
+.parcours .tige { width: 2px; margin: 0 auto; min-height: 10px; background: repeating-linear-gradient(#0d2f6140 0 4px, transparent 4px 8px); }
+.parcours small { color: #0d2f61a6; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.trajet__bas { display: flex; align-items: center; gap: 10px; padding-top: 14px; border-top: 1.5px dashed #0d2f6126; }
+.avatar { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; background: #e6ebf3; color: var(--encre); font: 800 15px 'Outfit', sans-serif; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.trajet__qui { flex: 1; min-width: 0; font-size: 14px; line-height: 1.35; }
+.trajet__qui small { color: #0d2f61a6; font-size: 14px; }
+.note { display: inline-flex; align-items: center; gap: 3px; font-weight: 600; font-size: 13.5px; }
+.note svg { width: 14px; height: 14px; fill: var(--orange); }
+.trajet__prix { text-align: right; white-space: nowrap; font: 800 26px/1 'Outfit', sans-serif; letter-spacing: -.03em; }
+.trajet__prix small { display: block; margin-top: 3px; font: 500 12.5px 'Outfit', sans-serif; letter-spacing: 0; color: #0d2f61a6; }
+.departs__vide { grid-column: 1 / -1; display: grid; gap: 6px; justify-items: start; padding: 28px; border-radius: 28px; background: #fff; }
+.departs__vide span { color: #4a5b78; }
+.departs__vide a { margin-top: 8px; padding: 12px 20px; border-radius: 999px; background: var(--encre); color: #fff; font-weight: 700; text-decoration: none; }
+.departs__note { margin: 22px 0 0; max-width: 720px; font-size: 14px; line-height: 1.55; color: #4a5b78; }
+
+@media (max-width: 1000px) {
+  .departs__grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .cherche { flex-wrap: wrap; }
+  .cherche__point { flex: 1 1 calc(50% - 4px); }
+  .cherche__point::before { display: none; }
+  .cherche__go { flex: 1 1 100%; height: 54px; }
+}
+@media (max-width: 600px) {
+  .departs { padding: 1rem 16px 4rem; margin-top: 0; background: var(--papier); }
+  .cherche { flex-direction: column; gap: 0; padding: 8px; }
+  .cherche__point, .cherche__point--court { flex: none; padding: 12px; }
+  .cherche__point + .cherche__point { border-top: 1px solid var(--trait); border-radius: 0; }
+  .cherche__go { flex: none; height: 52px; margin-top: 6px; }
+  .departs__corps { margin-top: 2.6rem; }
+  .departs__grille { grid-template-columns: 1fr; }
+}
